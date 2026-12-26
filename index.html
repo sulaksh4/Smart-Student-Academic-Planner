@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Student Academic Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">✦</div><div><h2>StudyFlow</h2><small>Student planner</small></div></div>
+      <nav>
+        <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a class="nav-link" href="#planner">☷ <span>My Planner</span></a>
+        <a class="nav-link" href="#schedule">◷ <span>Study Schedule</span></a>
+      </nav>
+      <div class="sidebar-note"><div class="note-icon">✧</div><strong>Small steps every day.</strong><p>Stay organized, keep learning, and make progress.</p></div>
+      <div class="profile"><div class="avatar">S</div><div><strong>Student</strong><small>Keep it up!</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayLabel">YOUR STUDY SPACE</p><h1>Good day! <span>✦</span></h1><p class="subheading">Plan your work. Track your progress. Reach your goals.</p></div>
+        <button class="primary-btn" id="addTopBtn">＋ Add new task</button>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">☷</span></div><strong id="totalCount">0</strong><small>All your academic activities</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon orange">◷</span></div><strong id="pendingCount">0</strong><small>Tasks waiting to be done</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedCount">0</strong><small>Great work so far</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Due soon</span><span class="stat-icon blue">⚑</span></div><strong id="dueCount">0</strong><small>Due in the next 7 days</small></article>
+      </section>
+
+      <section class="content-grid" id="dashboard">
+        <div class="panel task-panel" id="planner">
+          <div class="panel-heading"><div><h2>My planner</h2><p>Keep track of assignments, exams and study goals.</p></div><button class="text-btn" id="addPanelBtn">＋ Add task</button></div>
+          <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="Search your tasks...">
+            <select id="filterType"><option value="all">All types</option><option>Assignment</option><option>Exam</option><option>Study</option><option>Other</option></select>
+            <select id="filterStatus"><option value="all">All status</option><option value="Pending">Pending</option><option value="Completed">Completed</option></select>
+          </div>
+          <div id="taskList" class="task-list"></div>
+          <div id="emptyState" class="empty-state"><div>✧</div><strong>No tasks found</strong><p>Add a task to start planning your studies.</p></div>
+        </div>
+
+        <div class="right-column">
+          <div class="panel progress-panel">
+            <div class="panel-heading"><div><h2>Your progress</h2><p>A little progress adds up.</p></div></div>
+            <div class="progress-number"><strong id="progressPercent">0%</strong><span>completed</span></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+            <p class="progress-foot" id="progressText">Your completed tasks will appear here.</p>
+          </div>
+          <div class="panel upcoming-panel">
+            <div class="panel-heading"><div><h2>Upcoming deadlines</h2><p>What's coming up next.</p></div></div>
+            <div id="upcomingList" class="upcoming-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel schedule-panel" id="schedule">
+        <div class="panel-heading"><div><h2>Daily study schedule</h2><p>Make time for focused learning.</p></div><button class="text-btn" id="addScheduleBtn">＋ Add study session</button></div>
+        <div id="scheduleList" class="schedule-list"></div>
+      </section>
+      <footer>Made for students, with a focus on simple planning. <span>StudyFlow ✦</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal">
+      <div class="modal-heading"><div><h2 id="modalTitle">Add a new task</h2><p>Enter the details of your academic activity.</p></div><button class="close-btn" id="closeModal">×</button></div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <label>Task title<input id="taskTitle" type="text" placeholder="e.g. Complete Java assignment" required maxlength="70"></label>
+        <div class="form-row">
+          <label>Task type<select id="taskType"><option>Assignment</option><option>Exam</option><option>Study</option><option>Other</option></select></label>
+          <label>Due date<input id="taskDate" type="date" required></label>
+        </div>
+        <label>Notes <span class="optional">(optional)</span><textarea id="taskNotes" rows="3" placeholder="Add a short note..."></textarea></label>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button class="primary-btn" type="submit">Save task</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="scheduleModal">
+    <div class="modal">
+      <div class="modal-heading"><div><h2>Add study session</h2><p>Plan a time for focused study.</p></div><button class="close-btn" id="closeSchedule">×</button></div>
+      <form id="scheduleForm">
+        <label>Subject / activity<input id="sessionName" type="text" placeholder="e.g. Java - Arrays" required maxlength="55"></label>
+        <div class="form-row"><label>Start time<input id="sessionStart" type="time" required></label><label>End time<input id="sessionEnd" type="time" required></label></div>
+        <label>Day<select id="sessionDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></label>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelSchedule">Cancel</button><button class="primary-btn" type="submit">Save session</button></div>
+      </form>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
